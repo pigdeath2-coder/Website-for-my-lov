@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For my one and only love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        background: #ffd6e9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    .page {
+        width: 90%;
+        max-width: 430px;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        background: white;
+        box-shadow: 0px 6px 20px rgba(255, 105, 180, 0.3);
+        animation: fadeIn 0.6s ease-in-out;
+        position: relative;
+        overflow: hidden;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+        color: #e84393;
+        font-size: 25px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #555;
+        margin-bottom: 25px;
+    }
+
+    button {
+        width: 100%;
+        padding: 15px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 14px;
+        background: #ff8fb1;
+        color: white;
+        font-size: 17px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.2s ease;
+    }
+
+    button:hover {
+        background: #ff6f94;
+        transform: scale(1.04);
+    }
+
+    img.header-img {
+        width: 100%;
+        height: auto;
+        border-radius: 16px;
+        margin-bottom: 18px;
+        object-fit: cover; 
+        max-height: 220px;
+    }
+
+    /* Hearts */
+    .heart {
+        position: absolute;
+        font-size: 18px;
+        color: #ff6f94;
+        opacity: 0.8;
+        pointer-events: none;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0) scale(1); opacity: 0.8; }
+        50% { transform: translateY(-120px) scale(1.2); opacity: 1; }
+        100% { transform: translateY(-240px) scale(0.8); opacity: 0; }
+    }
+
+    /* Sparkles */
+    .sparkle {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: #ffe6f0;
+        border-radius: 50%;
+        opacity: 0.8;
+        pointer-events: none;
+        animation: sparkleAnim 2s linear infinite;
+    }
+
+    @keyframes sparkleAnim {
+        0% { transform: scale(1); opacity: 0.8; }
+        50% { transform: scale(1.5); opacity: 1; }
+        100% { transform: scale(1); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Cover Page -->
+<div class="page" id="coverPage">
+    <h2>🎉 Click me for a surprise! 🎉</h2>
+    <button onclick="showOptions()">Open Surprise ❤️</button>
+</div>
+
+<!-- Options Page (hidden initially) -->
+<div class="page" id="optionsPage" style="display:none;">
+    <img class="header-img" src="banner.jpg" alt="Our Banner Photo">
+    <h2>Hi Love ❤️</h2>
+    <p>I’m sorry we didn’t get the chance to celebrate our monthsary properly… as a pang bawi! Choose where you wanna eat with meee — my treat! 😘</p>
+
+    <button onclick="submitChoice('Samgyupsal')">Samgyupsal</button>
+    <button onclick="submitChoice('HAOTANGGG')">HAOTANGGG</button>
+    <button onclick="submitChoice('Your luto hehe')">Your luto hehe</button>
+    <button onclick="submitChoice('Pizza and Pasta')">Pizza and Pasta</button>
+    <button onclick="submitChoice('Japanese food and sushi!!!')">Japanese food and sushi!!!</button>
+</div>
+
+<!-- Thank you message -->
+<div class="page" id="thankyou" style="display:none;">
+    ❤️ Thank you love! I’ll take you there ❤️
+</div>
+
+<script>
+const GOOGLE_FORM_ACTION_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSeFwTmwdcXWuHE7-FvGzutrBljmXcHFGDic31pPVGY_4zSr5w/formResponse";
+
+const GOOGLE_ENTRY_FIELD_NAME = "entry.1845686334";
+
+function showOptions() {
+    document.getElementById('coverPage').style.display = 'none';
+    document.getElementById('optionsPage').style.display = 'block';
+}
+
+// Submit choice to Google Form
+function submitChoice(choice) {
+    const formData = new FormData();
+    formData.append(GOOGLE_ENTRY_FIELD_NAME, choice);
+
+    fetch(GOOGLE_FORM_ACTION_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: formData
+    });
+
+    document.getElementById('optionsPage').style.display = 'none';
+    document.getElementById('thankyou').style.display = 'block';
+}
+
+// Hearts
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.fontSize = (12 + Math.random() * 14) + 'px';
+    heart.innerText = '💖';
+    document.getElementById('optionsPage').appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+
+// Sparkles
+function createSparkle() {
+    const sparkle = document.createElement('div');
+    sparkle.classList.add('sparkle');
+    sparkle.style.left = Math.random() * 100 + '%';
+    sparkle.style.top = Math.random() * 100 + '%';
+    document.getElementById('optionsPage').appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 2000);
+}
+
+// Generate hearts and sparkles continuously
+setInterval(createHeart, 800);
+setInterval(createSparkle, 400);
+</script>
+
+</body>
+</html>
